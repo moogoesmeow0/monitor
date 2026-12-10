@@ -61,12 +61,13 @@ fn get_range(
         .iter()
         .filter_map(|p| p.2.as_ref().map(|s| (p.0, p.1, s.clone().to_string())))
         .collect();
-    
+
     Some(Json(result))
 }
 
 pub fn rocket(shared_state: SharedState) -> rocket::Rocket<rocket::Build> {
-    rocket::build()
-        .manage(shared_state)
-        .mount("/", routes![serve_image, get_data, get_stats, get_range, get_item])
+    rocket::build().manage(shared_state).mount(
+        "/",
+        routes![serve_image, get_data, get_stats, get_range, get_item],
+    )
 }

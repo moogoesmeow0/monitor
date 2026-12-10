@@ -5,7 +5,7 @@ use std::time::Instant;
 
 use crate::math::{flatten, normalize};
 use crate::shared::SharedState;
-use crate::util::{constants, Error, read};
+use crate::util::{Error, constants, read};
 
 pub fn plot(state: SharedState) -> Result<(), Box<dyn std::error::Error>> {
     let width = 1920;
@@ -122,7 +122,6 @@ pub fn grid_with_heatmap(
 
     // count le points
     for &(world_x, world_y, _) in points {
-        // Convert world coordinates to pixel coordinates, assuming camera at center bottom
         let px = ((world_x + 1.0) * (width as f64 / 2.0));
         let py = (height as f64 - (world_y * (height as f64 / 2.0)));
 
@@ -149,9 +148,8 @@ pub fn grid_with_heatmap(
             let count = heat_grid[grid_x as usize][grid_y as usize];
             if count > 0 {
                 let intensity = (count as f32 / max_count as f32 * 255.0) as u8;
-                let heat_color = Rgba([intensity, 0, 255 - intensity, 128]); // Red-blue gradient with transparency
+                let heat_color = Rgba([intensity, 0, 255 - intensity, 128]);
 
-                // Fill the cell with heat color
                 let start_x = grid_x * cell_size;
                 let start_y = grid_y * cell_size;
                 let end_x = std::cmp::min(start_x + cell_size, width);
@@ -160,7 +158,6 @@ pub fn grid_with_heatmap(
                 for x in start_x..end_x {
                     for y in start_y..end_y {
                         let existing = img.get_pixel(x, y);
-                        // Blend the heat color with existing pixel
                         let blended = Rgba([
                             ((existing[0] as u16 + heat_color[0] as u16) / 2) as u8,
                             ((existing[1] as u16 + heat_color[1] as u16) / 2) as u8,
@@ -197,7 +194,6 @@ pub fn draw_points(
     let height = img.height();
 
     for &(x, y, _) in points {
-        // Camera is now at center bottom of image
         let pixel_x = ((x + 1.0) * (width as f64 / 2.0)) as u32;
         let pixel_y = (height as f64 - (y * (height as f64 / 2.0))) as u32;
 

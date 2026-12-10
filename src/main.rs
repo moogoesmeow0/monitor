@@ -16,7 +16,7 @@ mod math;
 mod plot;
 mod server;
 mod shared;
-mod util; // Add this
+mod util;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -81,7 +81,6 @@ async fn watch(shared_state: shared::SharedState) -> Result<(), Box<dyn std::err
 
     watcher.watch(Path::new("./data.csv"), RecursiveMode::Recursive)?;
 
-    // Bridge the std channel to tokio in a separate task
     let (tx, mut rx) = tokio::sync::mpsc::channel(100);
     tokio::spawn(async move {
         for res in std_rx {
